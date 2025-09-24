@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade JQuery</title>
+
+    <style>
+        header{
+            width: 100%;
+            text-align: center;
+        }
+        footer{
+            width: 100%;
+            text-align: center;
+            align-items: end;
+        }
+        .card{
+            background-color: #92b3bf;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgb(0, 0, 0, 0.1);
+            text-align: center;
+        }
+    </style>
+
+</head>
+
+<body>
+    
+    <header>
+
+        <h1>Exemplo de Uso de AJAX na página</h1><br>
+
+    </header>
+    
+    <main>
+
+        <div class="card">
+            <h2>Previsão do Tempo</h2>
+            <p id="cidade">Cidade: - </p>
+            <p id="temp">Temperatura: - </p>
+            <p id="desc">Descrição: -</p>
+        </div>
+
+    </main>
+
+    <footer>
+
+        Davi Meurer Arévalo Medina ©
+    </footer>
+
+
+    <script>
+
+        const cidade = "Ponta Porã"
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=-23.55&longitude=-46.63&current_weather=true'
+
+        fetch(url)
+            .then(response => response.json())
+            .then(data  => {
+                document.getElementById('cidade').textContent = `Cidade: ${cidade}`
+                document.getElementById('temp').textContent = `Temperatura: ${data.current_weather.temperature}`
+                document.getElementById('desc').textContent = `Vento: `+data.current_weather.windspeed+'Km/h'
+            })
+            .catch(error => console.error("Erro ao obter a previsão: ", error))
+
+    </script>
+
+</body>
+
+</html>

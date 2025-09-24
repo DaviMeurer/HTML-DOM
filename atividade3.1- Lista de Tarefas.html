@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tarefas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+
+        header{
+            text-align: center;
+        }
+
+    </style>
+
+</head>
+
+<body>
+    
+    <header>
+
+        <h1 id="txtCabeçalho">Lista de Tarefas</h1>
+
+    </header>
+
+    <h3 id="txtTítulo">Registre as suas tarefas</h3><br>
+    <input id="txtTarefa" type="text" placeholder="Tarefa"><br><br>
+    <button id="btSalvar">Salvar</button><br><br>
+    <ul id="listaTarefas">
+    </ul>
+
+    <script>
+
+        let pronto = "<i class='fa-solid fa-check'></i>"
+        let excluir = "<i class='fa-solid fa-trash'></i>"
+        let tarefaLinha = ""
+
+        function addTarefa(){
+            let tarefa = document.getElementById("txtTarefa").value
+            let lista = document.getElementById("listaTarefas")
+
+            tarefaLinha += "<strong>Tarefa: </strong>"+tarefa+pronto+excluir+"<br>"
+
+            lista.innerHTML = tarefaLinha
+            
+        }
+        document.getElementById("btSalvar").addEventListener("click", addTarefa)   
+
+    </script>
+
+</body>
+
+</html>
